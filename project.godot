@@ -1,0 +1,33 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="DATAMINED"
+config/description="Metroidvania roguelike FPS loot-shooter where the soundtrack is the combat system."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.5", "Forward Plus")
+
+[audio]
+
+; Small mix buffer keeps beat-callback granularity tight; raise if crackling.
+driver/output_latency=15
+
+[autoload]
+
+Conductor="*res://_core/audio/conductor.gd"
+
+[physics]
+
+common/physics_ticks_per_second=120
+
+[rendering]
+
+renderer/rendering_method="forward_plus"

@@ -1,9 +1,9 @@
 # DATAMINED — Game Design Document
 
-**Version:** 0.1 — Foundation
-**Created:** 06/07/2026
-**Engine:** Unity 6 (URP or HDRP — see Rendering) + FMOD Studio
-**Platforms:** PC first, console second
+**Version:** 0.2 — Godot port
+**Created:** 06/07/2026 · **Revised:** 07/07/2026
+**Engine:** Godot 4.5, native audio (see docs/AUDIO_ARCHITECTURE.md)
+**Platforms:** PC first, console second (via porting partner, e.g. W4 Games)
 
 ---
 
@@ -35,7 +35,7 @@ Every feature must serve at least one pillar. If it serves none, cut it.
 2. **Momentum Is Sacred.** Nothing may bring the player to a dead stop that the player
    didn't cause. All interactions (looting, doors, dialogue, chests) are drive-by or
    toggled, never modal.
-3. **The Beat Is the Truth.** One clock (the Conductor, driven by FMOD's DSP time) rules
+3. **The Beat Is the Truth.** One clock (the Conductor, driven by the audio clock) rules
    everything rhythmic: weapon fire windows, parry judgment, enemy attack telegraphs,
    environment animation, shader pulses. No gameplay system reads `Time.time` for rhythm.
 4. **Loot You Can Hear.** Every weapon part changes both stats *and* sound. A player
@@ -92,14 +92,14 @@ work — this is a shooter first — but sound and hit softer.
 Enemy attacks telegraph **on the grid** (always resolving on a downbeat). Parrying in the
 beat window triggers Chronoshift:
 - Time scale drops to ~0.25 for 1 bar of *musical* time (the music pitches/filters down
-  via an FMOD snapshot instead of slowing playback — see Audio Architecture doc §6).
+  via audio-bus effects instead of slowing playback — see Audio Architecture doc §6).
 - Enemy weak points (exposed **private keys**) become targetable for crit damage.
 - Chaining parries extends the window and escalates the music's Intensity parameter.
 
 ### 5.3 Hashrate (combo/intensity)
 Kills, sync shots, parries, and near-misses feed the Hashrate meter (decays over time).
-Hashrate drives the FMOD `Intensity` parameter: higher tiers unmute additional master
-track stems (drums → bass → keys → lead). The room *audibly* escalates as the player
+Hashrate drives stem layering: higher tiers unmute additional sub-streams of the master
+track (drums → bass → keys → lead). The room *audibly* escalates as the player
 plays well.
 
 ## 6. Enemies (initial roster direction)
@@ -154,11 +154,12 @@ breaking behaviors, e.g. a magazine with a swing/shuffle grid).
 
 ## 9. Rendering & Aesthetic
 
-- **"Ray-traced retro":** low-poly, big-texel geometry lit with modern GI/reflections
-  (HDRP + DXR on PC; URP fallback with baked+SSR for min-spec). Decide HDRP vs URP by
-  first vertical slice; the audio and gameplay layers are render-pipeline-agnostic.
-- Emissive surfaces pulse on the Conductor's bar/beat events (shader global
-  `_BeatPhase` written by the Conductor each frame).
+- **"Ray-traced retro":** low-poly, big-texel geometry lit with modern real-time GI
+  and reflections — Godot Forward+ with SDFGI + SSR/SSAO delivers the look without
+  hardware RT; min-spec falls back to baked lightmaps + VoxelGI. The audio and
+  gameplay layers are render-agnostic.
+- Emissive surfaces pulse on the Conductor's bar/beat events (a `beat_phase` shader
+  global written by a visuals driver each frame).
 - Performance budget: 120 fps target on mid PC; rhythm games die at unstable framerates.
 
 ## 10. Anti-frustration & Accessibility

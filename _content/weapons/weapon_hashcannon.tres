@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Weapon" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://_core/weapons/weapon.gd" id="1_weapon"]
+[ext_resource type="Script" path="res://_core/weapons/weapon_part.gd" id="2_part"]
+[ext_resource type="Resource" path="res://_content/parts/mag_doubletime.tres" id="3_mag"]
+[ext_resource type="Resource" path="res://_content/parts/core_overclock.tres" id="4_core"]
+
+[resource]
+script = ExtResource("1_weapon")
+display_name = "Hashcannon"
+role = 0
+base_damage = 14.0
+base_spread_degrees = 1.5
+base_reload_seconds = 1.2
+base_mag_size = 8
+projectile_speed = 110.0
+base_bpm_ratio = 2
+base_fire_subdivision = 1
+equipped_parts = Array[ExtResource("2_part")]([ExtResource("3_mag"), ExtResource("4_core")])
